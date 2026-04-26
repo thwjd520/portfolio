@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Portfolio | 홍길동</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap');
+        body { font-family: 'Pretendard', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+        .dark .glass { background: rgba(15, 23, 42, 0.7); }
+        .skill-card:hover { transform: translateY(-5px); transition: all 0.3s; }
+        /* 스킬 바 초기 상태 */
+        .progress-bar { width: 0; transition: width 1.5s cubic-bezier(0.17, 0.67, 0.83, 0.67); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-50">
+
+    <!-- 네비게이션 -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-slate-200 dark:border-slate-800 transition-all duration-300" id="navbar">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="text-xl font-bold tracking-tighter text-blue-600">DEV.HONG</a>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600 dark:text-slate-400">
+                <a href="#about" class="hover:text-blue-600 dark:hover:text-blue-400 transition">소개</a>
+                <a href="#skills" class="hover:text-blue-600 dark:hover:text-blue-400 transition">기술</a>
+                <a href="#projects" class="hover:text-blue-600 dark:hover:text-blue-400 transition">프로젝트</a>
+                <a href="#experience" class="hover:text-blue-600 dark:hover:text-blue-400 transition">경험</a>
+            </div>
+            <button id="dark-mode-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                <i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 -->
+    <header id="about" class="pt-48 pb-24 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3 py-1 text-xs font-bold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-full mb-6">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                </span>
+                Available for New Projects
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-tight mb-8">
+                코드로 효율적인 <br>
+                <span class="text-blue-600">사용자 경험</span>을 설계합니다.
+            </h1>
+            <p class="text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed mb-12">
+                복잡한 문제를 직관적인 인터페이스로 해결하는 것에 열정이 있습니다. 
+                단순히 동작하는 코드를 넘어, 유지보수가 쉽고 성능이 최적화된 설계를 지향합니다.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#contact" class="flex items-center gap-2 px-8 py-4 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-200 dark:shadow-none">
+                    <i data-lucide="mail" class="w-5 h-5"></i> 연락하기
+                </a>
+                <a href="https://github.com" target="_blank" class="flex items-center gap-2 px-8 py-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                    <i data-lucide="github" class="w-5 h-5"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 기술 스택 섹션 (업데이트됨) -->
+    <section id="skills" class="py-24 px-6 bg-slate-100/50 dark:bg-slate-900/20 transition-colors">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 flex items-center gap-3">
+                <i data-lucide="code-2" class="text-blue-600"></i> Tech Stack & Proficiency
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- 왼쪽: 카드형 기술 목록 -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="skill-card p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+                        <div class="w-10 h-10 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center mb-3">
+                            <i data-lucide="layout" class="text-orange-600 w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-sm">Frontend</h3>
+                        <p class="text-[10px] text-slate-500">React, Next.js, Tailwind</p>
+                    </div>
+                    <div class="skill-card p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+                        <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mb-3">
+                            <i data-lucide="database" class="text-blue-600 w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-sm">Backend</h3>
+                        <p class="text-[10px] text-slate-500">Node.js, Express, Python</p>
+                    </div>
+                    <div class="skill-card p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+                        <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mb-3">
+                            <i data-lucide="terminal" class="text-purple-600 w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-sm">Tools</h3>
+                        <p class="text-[10px] text-slate-500">Git, Docker, Figma</p>
+                    </div>
+                    <div class="skill-card p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm transition-all">
+                        <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center mb-3">
+                            <i data-lucide="layers" class="text-green-600 w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-sm">Database</h3>
+                        <p class="text-[10px] text-slate-500">MySQL, MongoDB</p>
+                    </div>
+                </div>
+
+                <!-- 오른쪽: 애니메이션 스킬 바 -->
+                <div class="space-y-6">
+                    <div class="skill-progress">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-semibold">HTML / CSS</span>
+                            <span class="text-sm font-bold text-blue-600">95%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="progress-bar h-full bg-blue-600" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-semibold">JavaScript</span>
+                            <span class="text-sm font-bold text-blue-600">90%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="progress-bar h-full bg-blue-600" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-semibold">React / Next.js</span>
+                            <span class="text-sm font-bold text-blue-600">85%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="progress-bar h-full bg-blue-600" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-progress">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-sm font-semibold">Node.js</span>
+                            <span class="text-sm font-bold text-blue-600">75%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="progress-bar h-full bg-blue-600" data-width="75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 프로젝트 섹션 -->
+    <section id="projects" class="py-24 px-6 bg-white dark:bg-slate-950 transition-colors">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-16 flex items-center gap-3">
+                <i data-lucide="folder-kanban" class="text-blue-600"></i> Featured Projects
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- 프로젝트 1 -->
+                <div class="group">
+                    <div class="relative aspect-video bg-slate-100 dark:bg-slate-900 rounded-3xl overflow-hidden mb-8 border border-slate-100 dark:border-slate-800">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="image" class="w-12 h-12 text-slate-300 dark:text-slate-700"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-blue-600 opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                    </div>
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 group-hover:text-blue-600 transition">Smart Work Planner</h3>
+                            <div class="flex gap-2 mb-4">
+                                <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg uppercase tracking-wider">JavaScript</span>
+                                <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg uppercase tracking-wider">Tailwind</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="#" class="p-2 bg-slate-100 dark:bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 bg-slate-100 dark:bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition"><i data-lucide="github" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        사용자의 업무 효율을 높이기 위한 드래그 앤 드롭 기반의 플래너입니다. 
+                        복잡한 상태 관리를 순수 JavaScript로 구현하여 라이브러리 의존성을 최소화했습니다.
+                    </p>
+                </div>
+                <!-- 프로젝트 2 -->
+                <div class="group">
+                    <div class="relative aspect-video bg-slate-100 dark:bg-slate-900 rounded-3xl overflow-hidden mb-8 border border-slate-100 dark:border-slate-800">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="image" class="w-12 h-12 text-slate-300 dark:text-slate-700"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-blue-600 opacity-0 group-hover:opacity-10 transition-opacity"></div>
+                    </div>
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 group-hover:text-blue-600 transition">Eco Tracker Dashboard</h3>
+                            <div class="flex gap-2 mb-4">
+                                <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg uppercase tracking-wider">Data Viz</span>
+                                <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded-lg uppercase tracking-wider">UI/UX</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <a href="#" class="p-2 bg-slate-100 dark:bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+                            <a href="#" class="p-2 bg-slate-100 dark:bg-slate-800 rounded-full hover:bg-blue-600 hover:text-white transition"><i data-lucide="github" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        환경 데이터를 시각화하여 보여주는 대시보드 프로젝트입니다. 
+                        반응형 차트와 실시간 데이터 업데이트 기능을 포함하고 있습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 경험 섹션 -->
+    <section id="experience" class="py-24 px-6 bg-slate-100/50 dark:bg-slate-900/20 transition-colors">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold mb-16 flex items-center gap-3">
+                <i data-lucide="briefcase" class="text-blue-600"></i> Experience
+            </h2>
+            <div class="space-y-12 relative before:absolute before:inset-0 before:ml-5 before:w-0.5 before:-translate-x-px before:bg-slate-200 dark:before:bg-slate-800">
+                <div class="relative pl-12">
+                    <div class="absolute left-0 top-1 w-10 h-10 bg-blue-600 rounded-full border-4 border-white dark:border-slate-950 flex items-center justify-center">
+                        <div class="w-2 h-2 bg-white rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold">ABC Tech - Junior Developer</h3>
+                        <span class="text-sm font-semibold text-blue-600">2022.03 - Present</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400">사내 대시보드 시스템 개선 및 신규 피처 개발을 담당했습니다. 프론트엔드 성능 최적화를 통해 로딩 속도를 30% 개선했습니다.</p>
+                </div>
+                <div class="relative pl-12">
+                    <div class="absolute left-0 top-1 w-10 h-10 bg-slate-200 dark:bg-slate-800 rounded-full border-4 border-white dark:border-slate-950 flex items-center justify-center">
+                        <div class="w-2 h-2 bg-slate-400 rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold">Open Source Contribution</h3>
+                        <span class="text-sm font-semibold text-slate-500">2021.06 - 2021.12</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400">다양한 라이브러리의 문서화 및 버그 수정을 통해 오픈소스 생태계에 기여했습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 연락처 섹션 -->
+    <section id="contact" class="py-24 px-6 bg-slate-900 text-white transition-colors">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-8">함께 성장할 파트너를 찾으시나요?</h2>
+            <p class="text-slate-400 mb-12">새로운 프로젝트 제안이나 기술적인 대화는 언제나 환영입니다.</p>
+            <div class="flex flex-col items-center gap-6">
+                <a href="mailto:gildong@example.com" class="text-2xl md:text-5xl font-semibold hover:text-blue-400 transition break-all underline decoration-blue-500 decoration-2 underline-offset-8">
+                    gildong@example.com
+                </a>
+                <div class="flex gap-6 mt-8">
+                    <a href="#" class="p-3 bg-slate-800 rounded-xl hover:bg-blue-600 transition"><i data-lucide="github"></i></a>
+                    <a href="#" class="p-3 bg-slate-800 rounded-xl hover:bg-blue-600 transition"><i data-lucide="linkedin"></i></a>
+                    <a href="#" class="p-3 bg-slate-800 rounded-xl hover:bg-blue-600 transition"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center text-xs text-slate-500 dark:text-slate-600">
+        © 2024 Gildong Dev. Built with HTML, Tailwind CSS & Lucide Icons.
+    </footer>
+
+    <!-- 스크립트 -->
+    <script>
+        // 1. Lucide 아이콘 렌더링
+        lucide.createIcons();
+
+        // 2. 스크롤 시 네비게이션 바 효과
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md', 'h-14');
+                nav.classList.remove('h-16');
+            } else {
+                nav.classList.remove('shadow-md', 'h-14');
+                nav.classList.add('h-16');
+            }
+        });
+
+        // 3. 다크 모드 토글
+        const toggleBtn = document.getElementById('dark-mode-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            html.classList.add('dark');
+            themeIcon.setAttribute('data-lucide', 'sun');
+            lucide.createIcons();
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            if (isDark) {
+                themeIcon.outerHTML = '<i data-lucide="sun" id="theme-icon" class="w-5 h-5"></i>';
+            } else {
+                themeIcon.outerHTML = '<i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        // 4. 스킬 바 애니메이션 (Intersection Observer)
+        const observeSkills = () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bars = entry.target.querySelectorAll('.progress-bar');
+                        bars.forEach(bar => {
+                            const width = bar.getAttribute('data-width');
+                            bar.style.width = width;
+                        });
+                        // 한 번 실행 후 관찰 중단 (선택 사항)
+                        // observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            const skillsSection = document.getElementById('skills');
+            if (skillsSection) observer.observe(skillsSection);
+        };
+
+        observeSkills();
+    </script>
+</body>
+</html>
