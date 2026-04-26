@@ -3,7 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume | So Jeong Han</title>
+    <title>한소정 | So Jeong Han Portfolio</title>
+    <meta name="description" content="콘텐츠 기획 및 CS 전문가 한소정의 포트폴리오입니다. 중국어(HSK 6급), 영어(OPIC IH) 역량을 바탕으로 사용자 중심의 가치를 창출합니다.">
+    <meta name="keywords" content="한소정, So Jeong Han, 포트폴리오, 중국어 전문가, CS 담당자, 콘텐츠 기획">
+    <link rel="canonical" href="https://sojeonghan.vercel.app">
+
+    <!-- Open Graph (카톡/SNS 공유 시 보이는 정보) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="한소정 | So Jeong Han Portfolio">
+    <meta property="og:description" content="콘텐츠 기획 및 CS 전문가 한소정의 포트폴리오를 확인해보세요.">
+    <meta property="og:image" content="https://sojeonghan.vercel.app/9.jpg">
+    <meta property="og:url" content="https://sojeonghan.vercel.app">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
@@ -36,22 +46,39 @@
 
     <!-- 1. Summary (Hero Section) -->
     <header id="summary" class="pt-48 pb-24 px-6">
-        <div class="max-w-5xl mx-auto">
-            <div class="inline-flex items-center gap-2 px-3 py-1 text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 rounded-full mb-6 uppercase tracking-wider">
-                Summary
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <!-- Text Content -->
+            <div class="flex-1 order-2 md:order-1 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 text-xs font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 rounded-full mb-6 uppercase tracking-wider">
+                    Summary
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-tight mb-8">
+                    안녕하세요, <br>
+                    <span class="text-blue-600">한소정</span>입니다.
+                </h1>
+                <p class="text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed mb-12">
+                    콘텐츠 기획과 고객 소통 경험을 바탕으로, 효율적이고 사용자 중심적인 결과를 만들어내는 데 집중합니다. 
+                    중국어 역량과 IT 활용 능력을 결합하여 다양한 플랫폼에서 가치를 창출하고자 합니다.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sojeong0862@gmail.com" target="_blank" class="flex items-center gap-2 px-8 py-4 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-200 dark:shadow-none">
+                        <i data-lucide="mail" class="w-5 h-5"></i> Contact Me
+                    </a>
+                </div>
             </div>
-            <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-tight mb-8">
-                안녕하세요, <br>
-                <span class="text-blue-600">한소정</span>입니다.
-            </h1>
-            <p class="text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-2xl leading-relaxed mb-12">
-                콘텐츠 기획과 고객 소통 경험을 바탕으로, 효율적이고 사용자 중심적인 결과를 만들어내는 데 집중합니다. 
-                중국어 역량과 IT 활용 능력을 결합하여 다양한 플랫폼에서 가치를 창출하고자 합니다.
-            </p>
-            <div class="flex flex-wrap gap-4">
-                <a href="mailto:your-email@example.com" class="flex items-center gap-2 px-8 py-4 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-200 dark:shadow-none">
-                    <i data-lucide="mail" class="w-5 h-5"></i> Contact Me
-                </a>
+
+            <!-- Profile Image -->
+            <div class="flex-shrink-0 order-1 md:order-2">
+                <div class="relative">
+                    <!-- Photo Frame -->
+                    <div class="w-48 md:w-64 rounded-2xl overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+                        <img src="9.jpg" 
+                             alt="So Jeong Han" 
+                             class="w-full h-auto object-cover">
+                    </div>
+                    <!-- Decorative Element -->
+                    <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-blue-600/10 rounded-full blur-2xl -z-10"></div>
+                </div>
             </div>
         </div>
     </header>
@@ -123,18 +150,20 @@
                                 <span class="text-sm font-semibold">Chinese</span>
                                 <span class="text-sm font-bold text-blue-600">Intermediate</span>
                             </div>
-                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
                                 <div class="progress-bar h-full bg-blue-600" data-width="70%"></div>
                             </div>
+                            <p class="text-[10px] text-slate-500 italic">HSK 6급</p>
                         </div>
                         <div class="skill-progress">
                             <div class="flex justify-between mb-2">
                                 <span class="text-sm font-semibold">English</span>
-                                <span class="text-sm font-bold text-blue-600">Intermediate</span>
+                                <span class="text-sm font-bold text-blue-600">Intermediate High</span>
                             </div>
-                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                                <div class="progress-bar h-full bg-blue-600" data-width="60%"></div>
+                            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mb-2">
+                                <div class="progress-bar h-full bg-blue-600" data-width="85%"></div>
                             </div>
+                            <p class="text-[10px] text-slate-500 italic">OPIC - IH</p>
                         </div>
                     </div>
                 </div>
